@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Примерка сайта</title>
+<meta name="claude:search" content="Демо-конструктор: вводишь название бизнеса, выбираешь стоматологию, автосервис или салон красоты и цвет, и готовый сайт сразу перестраивается. Есть вид для телефона и компьютера, сравнение старого и нового сайта, ссылка на готовый вариант.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Полоса, которую видит клиент, открывший персональную ссылку -->
+<div class="clientbar" id="clientbar" hidden>
+  <span id="clientnote"></span>
+  <button type="button" id="edit">Изменить</button>
+</div>
+<div id="client" hidden></div>
+
+<main id="tool">
+  <section class="fit">
+    <form class="controls" id="controls">
+      <h1>Примерьте сайт на свой бизнес</h1>
+      <fieldset class="tabs">
+        <legend>Чем вы занимаетесь</legend>
+        <div id="tabs"></div>
+      </fieldset>
+      <label>Название
+        <input id="name" type="text" maxlength="28" autocomplete="off">
+      </label>
+      <fieldset class="colors">
+        <legend>Цвет, последний квадрат для своего</legend>
+        <div id="colors"></div>
+      </fieldset>
+      <div class="pair">
+        <label>Город
+          <input id="city" type="text" maxlength="24" autocomplete="off">
+        </label>
+        <label>Телефон
+          <input id="phone" type="tel" maxlength="20" autocomplete="off">
+        </label>
+      </div>
+      <button class="main want" type="button">Хочу такой сайт</button>
+      <button class="ghost" type="button" id="copy">Скопировать ссылку на этот вариант</button>
+      <p class="hint" id="copied" role="status"></p>
+    </form>
+
+    <div class="stage" id="stage">
+      <div class="device" id="device" role="group" aria-label="Где смотреть">
+        <button type="button" data-view="desk" aria-pressed="true">Компьютер</button>
+        <button type="button" data-view="phone" aria-pressed="false">Телефон</button>
+      </div>
+      <div class="win" id="win"><div class="scroll" id="scroll" tabindex="0" aria-label="Пример сайта"></div></div>
+      <p class="sample">Пример. Цены и услуги вымышлены.</p>
+    </div>
+  </section>
+
+  <section class="compare">
+    <div>
+      <h2>Один и тот же бизнес на телефоне</h2>
+      <p>Слева сайт, который просто уменьшился под экран. Справа тот, где всё нажимается пальцем. Потяните ползунок.</p>
+    </div>
+    <div class="cmp" id="cmp">
+      <div class="layer" id="after" inert></div>
+      <div class="layer old" id="before" inert></div>
+      <span class="cap left">Было</span><span class="cap right">Стало</span>
+      <i class="line" aria-hidden="true"></i>
+      <input type="range" id="slide" min="0" max="100" value="52" aria-label="Сравнить старый и новый сайт">
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>От примерки до сайта</h2>
+    <ol>
+      <li><b>Вы присылаете вариант</b>Тот, что собрали здесь. Рассказываете, что в нём не так.</li>
+      <li><b>Мы ставим ваше</b>Настоящие услуги, цены, фото и адрес вместо примеров.</li>
+      <li><b>Вы проверяете и запускаете</b>Сайт и домен оформлены на вас.</li>
+    </ol>
+    <button class="main want" type="button">Хочу такой сайт</button>
+  </section>
+</main>
+
+<!-- Окно: показывает владельцу, какая заявка к нему придёт -->
+<dialog id="box">
+  <h2 id="box-title"></h2>
+  <p id="box-text"></p>
+  <pre id="box-msg"></pre>
+  <button class="main" type="button" id="box-ok">Понятно</button>
+</dialog>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
