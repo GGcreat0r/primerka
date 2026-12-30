@@ -175,7 +175,11 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-do],[data-go],.want');
   if (!b) return;
   if (b.classList.contains('want')) {
-    if (TELEGRAM) open('https://t.me/' + TELEGRAM, '_blank', 'noopener');
+    if (TELEGRAM) {
+      // Чат откроется с готовым текстом и ссылкой на собранный вариант
+      const text = 'Здравствуйте! Хочу такой сайт: ' + (st.n || NICHES[st.t].name) + '\n' + variant();
+      open('https://t.me/' + TELEGRAM + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    }
     else box('Здесь откроется Telegram', 'Ник впишем перед публикацией, и кнопка заработает.');
     return;
   }
@@ -220,9 +224,12 @@ addEventListener('resize', fit);
 
 /* ---------- Ссылка на готовый вариант ---------- */
 // Настройки лежат после # и не уходят на сервер
-$('copy').onclick = async () => {
+function variant() {
   const q = new URLSearchParams({ t: st.t, n: st.n || NICHES[st.t].name, c: st.c.slice(1), g: st.g, p: st.p });
-  const link = location.href.split('#')[0] + '#' + q;
+  return location.href.split('#')[0] + '#' + q;
+}
+$('copy').onclick = async () => {
+  const link = variant();
   try { await navigator.clipboard.writeText(link); $('copied').textContent = 'Ссылка скопирована. По ней сразу откроется этот вариант.'; }
   catch { $('copied').textContent = link; }
 };
