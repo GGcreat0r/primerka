@@ -210,15 +210,10 @@ dialog .main { width: 100%; }
 .s-salon .serv b { grid-row: 1 / 3; grid-column: 2; align-self: center; padding-right: 18px; font-weight: 600; white-space: nowrap; }
 .s-salon .serv [aria-pressed=true] { background: var(--a); color: var(--on); }
 .s-salon .serv [aria-pressed=true] small { color: inherit; }
-.s-salon .days, .s-salon .slots { display: grid; gap: 8px; margin-bottom: 16px; }
-.s-salon .days { grid-template-columns: repeat(4, 1fr); }
-.s-salon .slots { grid-template-columns: repeat(3, 1fr); }
-.s-salon .when button:not(.cta) { min-height: 50px; border: 0; border-radius: 999px; background: #fff; font-size: 17px; font-weight: 550; }
-.s-salon .days button:not(.cta) { min-height: 84px; border-radius: 28px; font: 400 27px/1.1 var(--head); }
-.s-salon .days small { display: block; margin-bottom: 4px; font: 500 14px Onest, sans-serif; }
-.s-salon .when [aria-pressed=true]:not(.cta) { background: var(--ink); color: #fff; }
-.s-salon .when button:disabled { background: none; color: #6A6F79; text-decoration: line-through; }
-.s-salon .when .cta { width: 100%; }
+.s-salon .chat { align-self: start; padding: clamp(20px, 3cqi, 34px); border-radius: 28px; background: #fff; }
+.s-salon .chat small { font-size: 15px; color: var(--mute); }
+.s-salon .chat p { margin: 10px 0 20px; padding: 16px 20px; border-radius: 22px 22px 6px 22px; background: var(--soft); color: var(--ink); font-size: 18px; line-height: 1.45; }
+.s-salon .chat .cta { width: 100%; }
 .s-salon .end { background: var(--ink); color: #fff; text-align: center; }
 .s-salon .big { font-family: var(--head); font-weight: 400; }
 @container (min-width: 760px) {

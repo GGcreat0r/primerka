@@ -6,7 +6,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) +
 const money = (n) => n.toLocaleString('ru-RU') + ' ₽';
 
 const st = { t: 'dent', n: '', c: '', g: 'Екатеринбург', p: '+7 900 000-00-00', view: 'desk' };
-const pick = { help: 0, works: [0, 1], service: 0, day: 0, slot: 0 };
+const pick = { help: 0, works: [0, 1], service: 0 };
 let client = false;
 
 /* ---------- Цвет: следим, чтобы текст всегда читался ---------- */
@@ -52,10 +52,8 @@ const art = {
 };
 
 /* ---------- Полезный блок каждой ниши ---------- */
-const days = () => [1, 2, 3, 4].map((k) => {
-  const d = new Date(); d.setDate(d.getDate() + k);
-  return { short: d.toLocaleDateString('ru-RU', { weekday: 'short' }), num: d.getDate(), full: d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) };
-});
+// Готовый текст, с которым клиент попадает в чат салона
+const salonText = (s) => `Здравствуйте! Хочу записаться: ${s[0].toLowerCase()}. Когда есть свободное время?`;
 const on = (yes) => `aria-pressed="${yes ? 'true' : 'false'}"`;
 
 const tools = {
@@ -72,11 +70,9 @@ const tools = {
       <button type="button" class="cta" data-do="lead" ${sum ? '' : 'disabled'}>${sum ? 'Записаться с этим списком' : 'Отметьте хотя бы одну работу'}</button></div>`;
   },
   salon(d) {
-    const dd = days();
-    return `<div class="book"><div class="serv">${d.services.map((s, i) => `<button type="button" data-do="service" data-i="${i}" ${on(i === pick.service)}><span>${s[0]}</span><small>${s[2]}</small><b>${s[1]}</b></button>`).join('')}</div>
-      <div class="when"><div class="days">${dd.map((x, i) => `<button type="button" data-do="day" data-i="${i}" ${on(i === pick.day)}><small>${x.short}</small>${x.num}</button>`).join('')}</div>
-      <div class="slots">${d.slots.map((s, i) => `<button type="button" data-do="slot" data-i="${i}" ${on(i === pick.slot)} ${s[0] === '-' ? 'disabled' : ''}>${s.replace('-', '')}</button>`).join('')}</div>
-      <button type="button" class="cta" data-do="lead">Записаться на ${dd[pick.day].full}, ${d.slots[pick.slot]}</button></div></div>`;
+    const s = d.services[pick.service];
+    return `<div class="book"><div class="serv">${d.services.map((x, i) => `<button type="button" data-do="service" data-i="${i}" ${on(i === pick.service)}><span>${x[0]}</span><small>${x[2]}</small><b>${x[1]}</b></button>`).join('')}</div>
+      <div class="chat"><small>Сообщение для салона</small><p>${salonText(s)}</p><button type="button" class="cta" data-do="lead">Записаться в чате</button></div></div>`;
   }
 };
 
@@ -162,7 +158,7 @@ function lead() {
   let what;
   if (st.t === 'dent') what = d.help[pick.help].q + '\n' + d.help[pick.help].a;
   if (st.t === 'auto') what = pick.works.map((i) => '• ' + d.works[i][0]).join('\n') + '\nИтого: ' + money(pick.works.reduce((s, i) => s + d.works[i][1], 0));
-  if (st.t === 'salon') what = d.services[pick.service][0] + '\n' + days()[pick.day].full + ', ' + d.slots[pick.slot];
+  if (st.t === 'salon') return box('Здесь откроется ваш чат', 'Клиент попадёт в ваш мессенджер с готовым текстом, а время подтвердит администратор. Сейчас ничего не отправлено.', salonText(d.services[pick.service]));
   box('Такая заявка придёт владельцу', 'На готовом сайте клиент оставит имя и телефон, а вы получите сообщение. Сейчас ничего не отправлено.', 'Новая заявка: ' + (st.n || d.name) + '\n' + what + '\nКлиент: Анна, +7 900 000-00-00');
 }
 
